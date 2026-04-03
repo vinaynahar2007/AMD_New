@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareFlow | Seamless Practice Management</title>
+    <meta name="description" content="CareFlow Healthcare Demo">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM16 13H13V16C13 16.55 12.55 17 12 17C11.45 17 11 16.55 11 16V13H8C7.45 13 7 12.55 7 12C7 11.45 7.45 11 8 11H11V8C11 7.45 11.45 7 12 7C12.55 7 13 7.45 13 8V11H16C16.55 11 17 11.45 17 12C17 12.55 16.55 13 16 13Z" fill="var(--teal-main)"/>
+                    </svg>
+                    <span>CareFlow</span>
+                </div>
+                <button class="mobile-close" id="mobile-close" aria-label="Close menu">&times;</button>
+            </div>
+            <nav class="sidebar-nav">
+                <span class="nav-label">VIEWS</span>
+                <a href="#home" class="nav-item active" data-target="view-home">
+                    <i class="icon">🏠</i> Home Info
+                </a>
+                <a href="#doctor" class="nav-item" data-target="view-doctor">
+                    <i class="icon">🩺</i> Doctor Dashboard
+                </a>
+                <a href="#patient" class="nav-item" data-target="view-patient">
+                    <i class="icon">👤</i> Patient Portal
+                </a>
+                <a href="#admin" class="nav-item" data-target="view-admin">
+                    <i class="icon">⚙️</i> Admin Panel
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile-mock">
+                    <div class="avatar">U</div>
+                    <div class="user-info">
+                        <strong>Demo User</strong>
+                        <span>Switch Role</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-workspace">
+            
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="menu-trigger" id="menu-trigger" aria-label="Open menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="search-bar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search patients, appointments, records...">
+                </div>
+                <div class="topbar-actions">
+                    <button class="action-btn" id="theme-toggle" aria-label="Toggle Theme">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                    <button class="action-btn" aria-label="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="action-btn" aria-label="Settings">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </button>
+                    <a href="https://github.com/CareFlowDemo" class="btn btn-primary btn-sm">GitHub</a>
+                </div>
+            </header>
+
+            <!-- VIEW: HOME (Landing Hero) -->
+            <main id="view-home" class="view-panel active fade-in">
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <div class="pill-badge">🚀 Welcome to CareFlow Prototype</div>
+                        <h1 class="hero-title">Practice Management,<br><span class="text-teal">Reimagined.</span></h1>
+                        <p class="hero-subtitle">The all-in-one platform connecting doctors, patients, and administrators. Choose a role from the sidebar to explore the platform modules.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="document.querySelector('[data-target=\'view-doctor\']').click()">View Doctor App</button>
+                            <button class="btn btn-outline" onclick="document.querySelector('[data-target=\'view-patient\']').click()">View Patient Portal</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="features-preview">
+                    <div class="grid-3">
+                        <div class="card glass">
+                            <div class="card-icon theme-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                            <h3>Secure Records</h3>
+                            <p>End-to-end encrypted medical history, lab results, and prescriptions.</p>
+                        </div>
+                        <div class="card glass">
+                            <div class="card-icon theme-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+                            <h3>Smart Scheduling</h3>
+                            <p>Automated booking, AI reminders, and zero-conflict queue management.</p>
+                        </div>
+                        <div class="card glass">
+                            <div class="card-icon theme-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="9" y1="10" x2="15" y2="10"></line><line x1="12" y1="7" x2="12" y2="13"></line></svg></div>
+                            <h3>Instant Comms</h3>
+                            <p>Direct, secure messaging between patients and clinical staff.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- VIEW: DOCTOR DASHBOARD -->
+            <main id="view-doctor" class="view-panel fade-in">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Good morning, Dr. Smith</h2>
+                        <p class="page-subtitle">Here is what's happening at your clinic today.</p>
+                    </div>
+                    <button class="btn btn-primary">+ New Appointment</button>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>Today's Patients</span>
+                            <div class="kpi-icon blue">👥</div>
+                        </div>
+                        <div class="kpi-value">24</div>
+                        <div class="kpi-trend positive">↑ 12% vs yesterday</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>Pending Follow-ups</span>
+                            <div class="kpi-icon orange">⏰</div>
+                        </div>
+                        <div class="kpi-value">8</div>
+                        <div class="kpi-trend negative">Urgent action needed for 2</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>Scripts to Review</span>
+                            <div class="kpi-icon green">💊</div>
+                        </div>
+                        <div class="kpi-value">12</div>
+                        <div class="kpi-trend positive">All from yesterday cleared</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>Avg Wait Time</span>
+                            <div class="kpi-icon purple">⏱️</div>
+                        </div>
+                        <div class="kpi-value">14 min</div>
+                        <div class="kpi-trend positive">↓ 3 min vs average</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Left Column: Patient List -->
+                    <div class="dash-col-span-2 card">
+                        <div class="card-header">
+                            <h3>Appointments Today</h3>
+                            <a href="#" class="link-text">View Full Calendar</a>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Time</th>
+                                        <th>Reason</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="table-user">
+                                                <div class="avatar-sm"><img src="https://ui-avatars.com/api/?name=Emma+Stone&background=random" alt="Emma"></div>
+                                                <div>
+                                                    <strong>Emma Stone</strong>
+                                                    <span>ID: #P-8472</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>09:00 AM</td>
+                                        <td>Annual Checkup</td>
+                                        <td><span class="badge in-progress">In Progress</span></td>
+                                        <td><button class="btn btn-sm btn-outline">Open Chart</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="table-user">
+                                                <div class="avatar-sm"><img src="https://ui-avatars.com/api/?name=John+Doe&background=random" alt="John"></div>
+                                                <div>
+                                                    <strong>John Doe</strong>
+                                                    <span>ID: #P-9321</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>09:45 AM</td>
+                                        <td>Migraine Follow-up</td>
+                                        <td><span class="badge waiting">Waiting - RM 2</span></td>
+                                        <td><button class="btn btn-sm btn-outline">Open Chart</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="table-user">
+                                                <div class="avatar-sm"><img src="https://ui-avatars.com/api/?name=Sarah+Connor&background=random" alt="Sarah"></div>
+                                                <div>
+                                                    <strong>Sarah Connor</strong>
+                                                    <span>ID: #P-1123</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>10:30 AM</td>
+                                        <td>Blood Test Review</td>
+                                        <td><span class="badge pending">Expected</span></td>
+                                        <td><button class="btn btn-sm btn-outline">Open Chart</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="table-user">
+                                                <div class="avatar-sm"><img src="https://ui-avatars.com/api/?name=Michael+Chang&background=random" alt="Michael"></div>
+                                                <div>
+                                                    <strong>Michael Chang</strong>
+                                                    <span>ID: #P-5542</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>11:00 AM</td>
+                                        <td>Routine Vaccination</td>
+                                        <td><span class="badge completed">Completed</span></td>
+                                        <td><button class="btn btn-sm btn-outline">Summary</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Priority Tasks -->
+                    <div class="dash-col card">
+                        <div class="card-header">
+                            <h3>Priority Tasks</h3>
+                        </div>
+                        <div class="task-list">
+                            <div class="task-item urgent">
+                                <div class="checkbox"></div>
+                                <div class="task-info">
+                                    <strong>Approve Refill: Llisinopril</strong>
+                                    <span>Requested by R. Davis</span>
+                                </div>
+                                <span class="badge red">Urgent</span>
+                            </div>
+                            <div class="task-item">
+                                <div class="checkbox"></div>
+                                <div class="task-info">
+                                    <strong>Sign off Lab Report: P-1123</strong>
+                                    <span>Hematology panel ready</span>
+                                </div>
+                            </div>
+                            <div class="task-item">
+                                <div class="checkbox"></div>
+                                <div class="task-info">
+                                    <strong>Message reply: E. Stone</strong>
+                                    <span>Question about side effects</span>
+                                </div>
+                            </div>
+                            <div class="task-item">
+                                <div class="checkbox"></div>
+                                <div class="task-info">
+                                    <strong>Review Staff Schedule</strong>
+                                    <span>Next week's shifts drafted</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- VIEW: PATIENT PORTAL -->
+            <main id="view-patient" class="view-panel fade-in">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Welcome back, Emma</h2>
+                        <p class="page-subtitle">Your health dashboard is up to date.</p>
+                    </div>
+                    <button class="btn btn-primary">Book New Visit</button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Left: Upcoming & Alerts -->
+                    <div class="dash-col">
+                        <div class="card alert-card theme-teal mb-4">
+                            <div class="alert-icon">📅</div>
+                            <div class="alert-content">
+                                <h3>Upcoming Appointment</h3>
+                                <p>You have a checkup tomorrow at 9:00 AM with <strong>Dr. Smith</strong>.</p>
+                            </div>
+                            <button class="btn btn-sm btn-white">Manage</button>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h3>Active Prescriptions</h3>
+                            </div>
+                            <div class="rx-list">
+                                <div class="rx-item">
+                                    <div class="rx-icon">💊</div>
+                                    <div class="rx-details">
+                                        <strong>Amoxicillin 500mg</strong>
+                                        <span>Take 1 pill every 12 hours. 5 days left.</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline">Refill</button>
+                                </div>
+                                <div class="rx-item">
+                                    <div class="rx-icon">💧</div>
+                                    <div class="rx-details">
+                                        <strong>Saline Eye Drops</strong>
+                                        <span>As needed for dryness.</span>
+                                    </div>
+                                    <span class="badge in-progress">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Billing & Payments</h3>
+                            </div>
+                            <div class="billing-summary">
+                                <div class="bill-amount">
+                                    <span class="currency">$</span>45.00
+                                </div>
+                                <p>Balance due for last visit on Feb 12</p>
+                                <button class="btn btn-primary full-width">Pay Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Reports & Messages -->
+                    <div class="dash-col-span-2">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h3>Recent Lab Reports</h3>
+                                <a href="#" class="link-text">View All</a>
+                            </div>
+                            <div class="list-group">
+                                <div class="list-item">
+                                    <div class="item-icon doc">📄</div>
+                                    <div class="item-body">
+                                        <strong>Comprehensive Metabolic Panel</strong>
+                                        <span>Result uploaded Mar 15, 2026</span>
+                                    </div>
+                                    <div class="item-action">
+                                        <span class="badge completed">Normal</span>
+                                        <button class="btn-icon">⬇️</button>
+                                    </div>
+                                </div>
+                                <div class="list-item">
+                                    <div class="item-icon doc">📄</div>
+                                    <div class="item-body">
+                                        <strong>Lipid Panel</strong>
+                                        <span>Result uploaded Mar 15, 2026</span>
+                                    </div>
+                                    <div class="item-action">
+                                        <span class="badge waiting">Reviewing</span>
+                                        <button class="btn-icon">⬇️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card chat-card">
+                            <div class="card-header">
+                                <h3>Messages with Dr. Smith</h3>
+                            </div>
+                            <div class="chat-viewport">
+                                <div class="chat-message received">
+                                    <div class="avatar-sm"><img src="https://ui-avatars.com/api/?name=Dr+Smith&background=008080&color=fff" alt="Dr"></div>
+                                    <div class="msg-bubble">
+                                        <p>Hi Emma, your metabolism panel came back completely normal. No concerns there!</p>
+                                        <span class="time">Yesterday, 4:30 PM</span>
+                                    </div>
+                                </div>
+                                <div class="chat-message sent">
+                                    <div class="msg-bubble">
+                                        <p>That's great news, thank you Doctor. See you tomorrow for the regular checkup.</p>
+                                        <span class="time">Yesterday, 5:15 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" placeholder="Type a message securely...">
+                                <button class="btn btn-primary icon-only">➤</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- VIEW: ADMIN PANEL -->
+            <main id="view-admin" class="view-panel fade-in">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Clinic Operations Center</h2>
+                        <p class="page-subtitle">Northside Branch • Active Mode</p>
+                    </div>
+                    <button class="btn btn-primary">Download Daily Report</button>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>Total Check-ins</span>
+                            <div class="kpi-icon blue">📝</div>
+                        </div>
+                        <div class="kpi-value" id="adm-checkins">142</div>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar" style="width: 75%"></div>
+                        </div>
+                        <span class="progress-text" id="adm-capacity-text">75% of daily capacity</span>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>No-Show Rate</span>
+                            <div class="kpi-icon red">⚠️</div>
+                        </div>
+                        <div class="kpi-value" id="adm-noshow">2.4%</div>
+                        <div class="kpi-trend positive">Extremely low today</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span>Active Staff</span>
+                            <div class="kpi-icon green">👨‍⚕️</div>
+                        </div>
+                        <div class="kpi-value" id="adm-staff">18/20</div>
+                        <div class="kpi-trend">2 on PTO scheduled</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dash-col card">
+                        <div class="card-header">
+                            <h3>Department Queue</h3>
+                        </div>
+                        <div class="dept-list">
+                            <div class="dept-item">
+                                <strong>General Practice</strong>
+                                <div class="dept-stats">
+                                    <span>Wait: 12m</span>
+                                    <span class="badge in-progress">14 Waiting</span>
+                                </div>
+                            </div>
+                            <div class="dept-item">
+                                <strong>Pediatrics</strong>
+                                <div class="dept-stats">
+                                    <span>Wait: 5m</span>
+                                    <span class="badge completed">2 Waiting</span>
+                                </div>
+                            </div>
+                            <div class="dept-item">
+                                <strong>Cardiology</strong>
+                                <div class="dept-stats">
+                                    <span>Wait: 28m</span>
+                                    <span class="badge red">8 Waiting</span>
+                                </div>
+                            </div>
+                            <div class="dept-item">
+                                <strong>Lab Services</strong>
+                                <div class="dept-stats">
+                                    <span>Wait: 2m</span>
+                                    <span class="badge in-progress">1 Waiting</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-col-span-2 card">
+                        <div class="card-header">
+                            <h3>Recent Activity Stream</h3>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-dot blue"></div>
+                                <div class="timeline-content">
+                                    <strong>New Patient Registration</strong>
+                                    <p>Front desk registered Michael Sanders (ID: P-9988) efficiently.</p>
+                                    <span class="time">Just now</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot green"></div>
+                                <div class="timeline-content">
+                                    <strong>Billing Batch Processed</strong>
+                                    <p>Auto-billing engine successfully processed 42 invoices.</p>
+                                    <span class="time">15 mins ago</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot orange"></div>
+                                <div class="timeline-content">
+                                    <strong>Room 4 Opened</strong>
+                                    <p>Maintenance finished cleaning. Room 4 is now available for appointments.</p>
+                                    <span class="time">1 hour ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book New Appointment</h3>
+                <button class="close-modal" id="close-booking">&times;</button>
+            </div>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label>Patient Name</label>
+                    <input type="text" id="b-name" placeholder="Enter patient name">
+                    <div class="form-error" id="err-name">Name is required</div>
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="b-dept">
+                        <option value="">Select department...</option>
+                        <option value="General Practice">General Practice</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                    </select>
+                    <div class="form-error" id="err-dept">Please select a department</div>
+                </div>
+                <div class="form-group">
+                    <label>Date & Time</label>
+                    <input type="datetime-local" id="b-time">
+                    <div class="form-error" id="err-time">Please select a valid future date</div>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
